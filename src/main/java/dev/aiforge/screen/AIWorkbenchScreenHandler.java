@@ -13,32 +13,31 @@ public final class AIWorkbenchScreenHandler extends ScreenHandler {
 
     public AIWorkbenchScreenHandler(int syncId, PlayerInventory playerInventory) {
         super(AIForge.AI_WORKBENCH_HANDLER, syncId);
-
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 3; column++) {
-                addSlot(new Slot(materials, column + row * 3,
-                    18 + column * 18, 42 + row * 18));
+                addSlot(new Slot(materials, column + row * 3, 18 + column * 18, 42 + row * 18));
             }
         }
         addPlayerInventory(playerInventory);
     }
 
+    public SimpleInventory getMaterials() {
+        return materials;
+    }
+
     private void addPlayerInventory(PlayerInventory inventory) {
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9,
-                    8 + column * 18, 141 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 159 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 199));
+            addSlot(new Slot(inventory, column, 8 + column * 18, 217));
         }
     }
 
     @Override
     public boolean canUse(PlayerEntity player) {
-        // The handler is not tied to a block entity, so it must not self-close
-        // while the custom screen is open.
         return true;
     }
 
@@ -53,9 +52,7 @@ public final class AIWorkbenchScreenHandler extends ScreenHandler {
         if (!player.getWorld().isClient) {
             for (int i = 0; i < materials.size(); i++) {
                 ItemStack stack = materials.removeStack(i);
-                if (!stack.isEmpty() && !player.getInventory().insertStack(stack)) {
-                    player.dropItem(stack, false);
-                }
+                if (!stack.isEmpty() && !player.getInventory().insertStack(stack)) player.dropItem(stack, false);
             }
         }
     }

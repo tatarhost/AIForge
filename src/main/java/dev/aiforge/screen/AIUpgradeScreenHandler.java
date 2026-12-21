@@ -13,21 +13,31 @@ public final class AIUpgradeScreenHandler extends ScreenHandler {
 
     public AIUpgradeScreenHandler(int syncId, PlayerInventory playerInventory) {
         super(AIForge.AI_UPGRADE_HANDLER, syncId);
-
-        // The single input slot accepts the item that the player wants to upgrade.
         addSlot(new Slot(targetItem, 0, 29, 64));
         addPlayerInventory(playerInventory);
+    }
+
+    public ItemStack getTargetItem() {
+        return targetItem.getStack(0);
+    }
+
+    public ItemStack takeOneTargetItem() {
+        ItemStack stack = targetItem.getStack(0);
+        if (stack.isEmpty()) return ItemStack.EMPTY;
+        ItemStack output = stack.copy();
+        output.setCount(1);
+        stack.decrement(1);
+        return output;
     }
 
     private void addPlayerInventory(PlayerInventory inventory) {
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9,
-                    8 + column * 18, 141 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 159 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 199));
+            addSlot(new Slot(inventory, column, 8 + column * 18, 217));
         }
     }
 
@@ -46,9 +56,7 @@ public final class AIUpgradeScreenHandler extends ScreenHandler {
         super.onClosed(player);
         if (!player.getWorld().isClient) {
             ItemStack stack = targetItem.removeStack(0);
-            if (!stack.isEmpty() && !player.getInventory().insertStack(stack)) {
-                player.dropItem(stack, false);
-            }
+            if (!stack.isEmpty() && !player.getInventory().insertStack(stack)) player.dropItem(stack, false);
         }
     }
 }
