@@ -3,8 +3,16 @@
   "id": "aiforge",
   "version": "${version}",
   "name": "AI Forge",
-  "description": "AI crafting and item upgrade workbenches.",
+  "description": "Custom AI creation and upgrade workbench screens.",
   "environment": "*",
-  "entrypoints": { "main": ["dev.aiforge.AIForge"] },
-  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+  "entrypoints": {
+    "main": ["dev.aiforge.AIForge"],
+    "client": ["dev.aiforge.client.AIForgeClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }

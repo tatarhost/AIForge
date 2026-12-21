@@ -2,37 +2,19 @@
 
 **Minecraft Java Edition 1.21.1 · Fabric**
 
-AI Forge adds an AI workbench. It analyses the ingredients supplied by the player, asks Groq for a balanced utility-item specification, creates a pixel-art PNG and a vanilla item-model JSON locally, then validates the result before giving it to the player.
+This build adds two custom workbench interfaces:
 
-## AI model
+- **AI Workbench:** a 3×3 ingredient input grid and a prompt field for describing a new item.
+- **AI Upgrade Station:** one item input slot and a prompt field for describing requested changes.
 
-The default Groq model is **`qwen/qwen3.8-27b`**. The mod uses Groq's OpenAI-compatible Chat Completions endpoint with JSON output and medium reasoning effort.
-
-After launching Minecraft, set your private key in `config/aiforge.properties`:
-
-```properties
-groq_api_key=YOUR_GROQ_API_KEY
-groq_model=qwen/qwen3.8-27b
-groq_endpoint=https://api.groq.com/openai/v1/chat/completions
-```
-
-Do not commit your API key.
+Prompts are sent to the server and validated against the currently open workbench screen. The current build includes the UI and prompt transport only; the Groq generation backend is not active yet. The intended model remains `qwen/qwen3.8-27b`.
 
 ## Install
 
 1. Install Fabric Loader for Minecraft 1.21.1 and a matching Fabric API.
-2. Download `ai-forge-1.0.0.jar` from [GitHub Releases](https://github.com/tatarhost/AIForge/releases).
-3. Put the JAR in your Minecraft `mods` directory.
-4. Launch Minecraft and configure the Groq key.
+2. Put `ai-forge-1.0.2.jar` in your Minecraft `mods` directory.
+3. Launch Minecraft 1.21.1.
 
-## Source and build
+## Build
 
-The source project is stored in the `source-parts/` directory as four lossless Base64 fragments. The GitHub Actions workflow concatenates them, verifies the reconstructed archive's SHA-256, extracts the project and builds it with Java 21 and Gradle 8.12.
-
-Archive SHA-256: `3a9d0225e7affad6ee6119c2c910a7bb3f4ff4b03cfc015e882affca9a80955a`.
-
-Every successful build uploads a workflow artifact and publishes the mod JAR to the `v1.0.0` GitHub Release.
-
-## Safety and balance
-
-AI output is treated as untrusted design data. Only the local allow-list of supported utility effects is accepted. The mod does not execute AI-generated Java, shell commands or arbitrary scripts. Item properties are bounded by ingredient value and validated before issue.
+GitHub Actions builds the mod with Java 21 and Gradle 8.12. Each successful run uploads a JAR artifact and publishes the matching versioned GitHub Release.

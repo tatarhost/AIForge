@@ -19,29 +19,31 @@ jobs:
           gradle-version: "8.12"
       - name: Build Fabric mod
         run: gradle --no-daemon clean build
-      - name: Verify mod and recipes
+      - name: Verify mod screens and recipes
         run: |
           set -euo pipefail
-          JAR=build/libs/ai-forge-1.0.1.jar
+          JAR=build/libs/ai-forge-1.0.2.jar
           test -s "$JAR"
           jar tf "$JAR" | grep -q 'fabric.mod.json'
+          jar tf "$JAR" | grep -q 'dev/aiforge/screen/AIWorkbenchScreenHandler.class'
+          jar tf "$JAR" | grep -q 'dev/aiforge/screen/AIUpgradeScreenHandler.class'
+          jar tf "$JAR" | grep -q 'dev/aiforge/client/screen/AIWorkbenchScreen.class'
+          jar tf "$JAR" | grep -q 'dev/aiforge/client/screen/AIUpgradeScreen.class'
           jar tf "$JAR" | grep -q 'data/aiforge/recipe/ai_workbench.json'
           jar tf "$JAR" | grep -q 'data/aiforge/recipe/ai_upgrade_station.json'
-          jar tf "$JAR" | grep -q 'assets/aiforge/blockstates/ai_workbench.json'
-          jar tf "$JAR" | grep -q 'assets/aiforge/blockstates/ai_upgrade_station.json'
       - uses: actions/upload-artifact@v4
         with:
-          name: AI-Forge-Fabric-1.21.1
-          path: build/libs/ai-forge-1.0.1.jar
+          name: AI-Forge-Fabric-1.21.1-v1.0.2
+          path: build/libs/ai-forge-1.0.2.jar
           if-no-files-found: error
           retention-days: 30
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
-          name: AI Forge v1.0.1 — Workbench fix
+          tag_name: v1.0.2
+          name: AI Forge v1.0.2 — Custom workbench screens
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
-          files: build/libs/ai-forge-1.0.1.jar
+          files: build/libs/ai-forge-1.0.2.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
