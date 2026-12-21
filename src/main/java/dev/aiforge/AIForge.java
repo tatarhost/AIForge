@@ -24,7 +24,7 @@ public final class AIForge implements ModInitializer {
         AbstractBlock.Settings.copy(Blocks.SMITHING_TABLE));
 
     private static Block registerBlock(String name, AbstractBlock.Settings settings) {
-        Identifier id = new Identifier(MOD_ID, name);
+        Identifier id = Identifier.of(MOD_ID, name);
         Block block = Registry.register(Registries.BLOCK, id, new Block(settings));
         Registry.register(Registries.ITEM, id, new BlockItem(block, new Item.Settings()));
         return block;
