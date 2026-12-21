@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["DND", "RWR", "III"],
+  "key": {
+    "D": {"item": "minecraft:diamond"},
+    "N": {"item": "minecraft:netherite_ingot"},
+    "R": {"item": "minecraft:redstone"},
+    "W": {"item": "aiforge:ai_workbench"},
+    "I": {"item": "minecraft:iron_ingot"}
+  },
+  "result": {"id": "aiforge:ai_upgrade_station", "count": 1}
+}
