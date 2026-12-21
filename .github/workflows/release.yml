@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "AIForge-source.tar.gz"
+      - "source-parts/**"
       - ".github/workflows/release.yml"
   workflow_dispatch:
 
@@ -16,28 +16,38 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
+
       - name: Set up Gradle 8.12
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.12"
-      - name: Extract source project
+
+      - name: Reassemble and verify source archive
         run: |
+          set -euo pipefail
           mkdir -p build-source
-          tar -xzf AIForge-source.tar.gz -C build-source
+          cat source-parts/*.b64 | tr -d '\r\n' | base64 --decode > "$RUNNER_TEMP/AIForge-source.tar.gz"
+          echo "3a9d0225e7affad6ee6119c2c910a7bb3f4ff4b03cfc015e882affca9a80955a  $RUNNER_TEMP/AIForge-source.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/AIForge-source.tar.gz" -C build-source
           test -f build-source/ai-forge/build.gradle
           grep -q 'qwen/qwen3.8-27b' build-source/ai-forge/src/main/java/dev/aiforge/util/ForgeConfig.java
+
       - name: Build Fabric mod
         working-directory: build-source/ai-forge
         run: gradle --no-daemon clean build
+
       - name: Verify JAR
         run: |
+          set -euo pipefail
           test -s build-source/ai-forge/build/libs/ai-forge-1.0.0.jar
           jar tf build-source/ai-forge/build/libs/ai-forge-1.0.0.jar | grep -q 'fabric.mod.json'
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -45,6 +55,7 @@ jobs:
           path: build-source/ai-forge/build/libs/ai-forge-1.0.0.jar
           if-no-files-found: error
           retention-days: 30
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
